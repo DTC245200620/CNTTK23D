@@ -1,0 +1,34 @@
+@api = http://localhost:5000
+
+### 1. Kiem tra API - 200
+GET {{api}}/
+
+### 2. Nop bai hop le - 200, 8 diem
+POST {{api}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001","answerText":"gRPC dung hop dong .proto de tao client stub va server stub."}
+
+### 3. Cau tra loi ngan - 200, 3 diem
+POST {{api}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001","answerText":"ok"}
+
+### 4. Thieu answerText - 400
+POST {{api}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001"}
+
+### 5. JSON hong - 400
+POST {{api}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001","answerText":
+
+### 6. Tat Grading.GrpcService o cong 5101, giu API cong 5000 - 503
+POST {{api}}/api/submissions
+Content-Type: application/json
+
+{"assignmentId":1,"studentId":"SV001","answerText":"Thu khi dich vu cham bai khong con chay."}
