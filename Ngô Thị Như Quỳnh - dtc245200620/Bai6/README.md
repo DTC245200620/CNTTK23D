@@ -87,7 +87,7 @@ Gửi các yêu cầu trong [requests.http](AsyncQueueSubmissionSystem/requests.
 
 ### Ảnh chạy đúng
 
-CD1, CD2 và PT1–PT4 được chụp khi chạy commit mã nguồn 57e89c2. Ảnh trang Queues và ảnh BT2, BT4 là kết quả lần chạy trước.
+CD1, CD2 và PT1–PT4 được chụp khi chạy commit mã nguồn 57e89c2. Ảnh trang Queues được chụp lại ở commit b9a6dae. Ảnh BT2, BT4 là kết quả lần chạy trước.
 
 - [CD1 – Submission.Api và mã HTTP](anh/CD1.png)
 - [CD2 – Grading.Worker chấm và ack](anh/CD2.png)
