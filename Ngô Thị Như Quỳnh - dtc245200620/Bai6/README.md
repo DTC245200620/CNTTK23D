@@ -79,7 +79,7 @@ Gửi các yêu cầu trong [requests.http](AsyncQueueSubmissionSystem/requests.
 
 ### Ba câu giải thích
 
-1. **Vì sao trả 202?** API đã gửi việc vào RabbitMQ nhưng worker vẫn chưa chấm. Phản hồi có `statusUrl` để tra cứu. Trong bản thực hành một chiều, API giữ trạng thái `Processing` và điểm được in ở worker.
+1. **Vì sao trả `202 Accepted` thay vì `200 OK`?** Khi nhận bài, API đưa yêu cầu chấm vào hàng đợi RabbitMQ rồi trả lời ngay. Lúc đó API mới xác nhận đã nhận bài, còn worker có thể vẫn đang chờ lấy bài để chấm. Vì vậy `202 Accepted` diễn tả đúng trạng thái đang chờ xử lý. Nếu API chờ chấm xong rồi trả kết quả ngay trong cùng yêu cầu thì `200 OK` mới phù hợp. Phản hồi có `statusUrl` để tra cứu. Trong bản thực hành một chiều, API giữ trạng thái `Processing` và điểm được in ở worker.
 2. **Bài đi qua các bước nào?** Client gửi POST → API cấp mã → RabbitMQ lưu việc trong `edusubmit.grading.jobs` → worker nhận và chấm → worker gửi ack sau khi xử lý.
 3. **Ready và Unacked khác nhau thế nào?** Ready là số việc còn chờ giao. Unacked là số việc đã giao nhưng chưa xác nhận. Nếu worker dừng trước khi ack, RabbitMQ đưa việc về hàng đợi để giao lại. Các worker chia việc trên cùng một queue.
 
