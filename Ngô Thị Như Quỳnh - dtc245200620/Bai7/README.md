@@ -42,12 +42,12 @@ Trong REST Client, chạy ca 3 trước ca 4 và 5 để lấy mã bài. Chờ k
 
 | Ảnh | Kết quả |
 |---|---|
-| ![B1](anh/B1.png) | Docker và RabbitMQ chạy với node `rabbit@rmq-dtc245200620`. |
+| ![B1](anh/B1.png) | ![Overview](anh/B1-overview.png) Docker và RabbitMQ chạy với node `rabbit@rmq-dtc245200620`. |
 | ![B2](anh/B2.png) | Publisher phát 5 sự kiện. `order.*` nhận 3, `user.*` nhận 2, `#` nhận 5. |
-| ![B3](anh/B3.png) | RabbitMQ CLI hiển thị ba binding của exchange `demo.events`. |
+| ![B3](anh/B3.png) | Trang Exchanges của RabbitMQ hiển thị ba binding của exchange `demo.events`. |
 | ![B4](anh/B4.png) | Client nộp bài 62001, nhận 202 và nhận điểm 8 qua SignalR. |
-| ![B5](anh/B5.png) | RabbitMQ CLI hiển thị kết nối của Grading.Worker và Notification.Api có MSSV. |
-| ![B6](anh/B6.png) | PowerShell chạy 8 ca REST, có `Processing` và `Graded` cho cùng mã bài. |
+| ![B5](anh/B5.png) | Tab Connections hiển thị kết nối của Grading.Worker và Notification.Api có MSSV. |
+| ![B6](anh/B6.png) | VS Code hiển thị requests.http và kết quả REST thực tế lấy bằng PowerShell, có `Processing` và `Graded` cho cùng mã bài. |
 | ![CD1](anh/CD1.png) | Luồng EduSubmit chạy đúng. |
 
 ## Phá thử
@@ -55,7 +55,7 @@ Trong REST Client, chạy ca 3 trước ca 4 và 5 để lấy mã bài. Chờ k
 | Ca | Thao tác | Dự đoán trước khi chạy | Kết quả thật | Giải thích | Ảnh |
 |---|---|---|---|---|---|
 | PT1 | Mở thêm subscriber `order.#`, rồi chạy publisher với `order.created.v2`. | `order.*` không nhận, `order.#` và `#` nhận. | Mã `EVT-0620-c4c1f9f4` tới `order.#` và `#`. | `*` khớp đúng một phần. `#` khớp từ 0 phần trở lên. | ![PT1](anh/PT1.png) |
-| PT2 | Tắt Notification.Api bằng Ctrl+C, nộp hai bài rồi bật lại. | Hai tin nằm chờ, bật lại sẽ nhận cả hai. | Ready = 2, Consumers = 0. Bật lại nhận 62003 và 62004. | Hàng đợi bền vẫn được bind khi dịch vụ tắt. | ![PT2a](anh/PT2a.png) ![PT2b](anh/PT2b.png) |
+| PT2 | Tắt Notification.Api bằng Ctrl+C, nộp hai bài rồi bật lại. | Hai tin nằm chờ, bật lại sẽ nhận cả hai. | Ready = 2, Consumers = 0. Ảnh PT2a chụp lại trên tab Queues. Ảnh PT2b ghi lần chạy trước đó, khi bật lại nhận 62003 và 62004. | Hàng đợi bền vẫn được bind khi dịch vụ tắt. | ![PT2a](anh/PT2a.png) ![PT2b](anh/PT2b.png) |
 | PT3 | Chạy worker với đối số `submission.grade`, sau đó chạy client. | Worker vẫn in đã phát, client hết thời gian chờ. | Worker in đã phát bài 62005 với khóa `submission.grade`. Client đợi 15 giây rồi hết giờ. | Binding nghe `submission.graded`. Khóa sai không khớp và publisher dùng `mandatory: false`. Sau khi thử chạy lại worker với cấu hình mặc định. | ![PT3](anh/PT3.png) |
 | PT4 | Phát `dup` khi subscriber chạy mặc định, rồi chạy lại subscriber với `--allow-duplicates` và phát `dup` lần nữa. | Lần đầu xử lý một lần. Lần sau xử lý hai lần cùng mã. | `EVT-0620-557ddd37` được nhận một lần, lần lặp bị bỏ qua. `EVT-0620-8fa3ac45` được xử lý hai lần khi tắt chống trùng. | Subscriber dùng `TryAdd` để nhớ EventId và vẫn ack bản lặp. | ![PT4a](anh/PT4a.png) ![PT4b](anh/PT4b.png) |
 
